@@ -133,15 +133,12 @@ footer{margin-top:28px;text-align:center;color:var(--dim);font-size:13px}
       <defs>
         <radialGradient id="pl" cx=".32" cy=".3" r=".85"><stop offset="0" stop-color="#7dfcc9"/><stop offset=".55" stop-color="#21cf8f"/><stop offset="1" stop-color="#0a8a5f"/></radialGradient>
         <radialGradient id="mn" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3cf"/><stop offset=".6" stop-color="#e8c97a"/><stop offset="1" stop-color="#b08a3a"/></radialGradient>
-        <radialGradient id="hole" cx=".6" cy=".65" r=".7"><stop offset="0" stop-color="#0d2a20"/><stop offset="1" stop-color="#06110d"/></radialGradient>
         <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
       </defs>
       <circle class="orbit" cx="50" cy="50" r="46" fill="none" stroke="#34e3a4" stroke-opacity=".4" stroke-width="1.4" stroke-dasharray="5 5" stroke-linecap="round"/>
       <circle cx="46" cy="54" r="34" fill="#34e3a4" opacity=".35" filter="url(#gl)"/>
       <circle cx="46" cy="54" r="34" fill="url(#pl)"/>
       <circle cx="46" cy="54" r="33.3" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width=".8"/>
-      <circle cx="64.5" cy="35.5" r="9.5" fill="url(#hole)"/>
-      <circle cx="64.5" cy="35.5" r="9.5" fill="none" stroke="#03261a" stroke-opacity=".5" stroke-width=".8"/>
       <text x="44" y="69" text-anchor="middle" font-family="Readex Pro,Arial,sans-serif" font-weight="700" font-size="24" fill="#04281c" letter-spacing="-.5">Lua</text>
       <circle cx="86" cy="15" r="9" fill="#e8c97a" opacity=".45" filter="url(#gl)"/>
       <circle cx="86" cy="15" r="8.5" fill="url(#mn)"/>
@@ -180,8 +177,6 @@ footer{margin-top:28px;text-align:center;color:var(--dim);font-size:13px}
       </div>
 
       <div class="status">
-        <span>Ln <b id="ln">1</b>, Col <b id="col">1</b></span>
-        <span><b id="lines">0</b> lines · <b id="chars">0</b> chars</span>
         <span class="keys"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> upload</span>
         <span class="sp"></span>
         <button class="go" id="go" type="button"><span class="spin" aria-hidden="true"></span><span id="goTxt">رفع السكربت</span>
@@ -250,15 +245,12 @@ function render(){
   let g = "";
   for (let i = 1; i <= n; i++) g += `<div${i === curLine ? ' class="on"' : ""}>${i}</div>`;
   gut.innerHTML = g;
-  $("lines").textContent = v ? n : 0;
-  $("chars").textContent = v.length;
   sync();
   store.set(DRAFT, v);
 }
 function caret(){
   const before = src.value.slice(0, src.selectionStart).split("\n");
   const ln = before.length;
-  $("ln").textContent = ln; $("col").textContent = before[before.length - 1].length + 1;
   if (ln !== curLine){
     const rows = gut.children;
     rows[curLine - 1]?.classList.remove("on");
