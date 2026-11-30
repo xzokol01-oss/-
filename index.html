@@ -7,135 +7,152 @@
 <title>Lua Pastefy Uploader</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#000;--panel:#070707;--line:#1d1d1d;--line2:#2c2c2c;
-  --ink:#fff;--soft:#9a9a9a;--dim:#555;
-  --neon:#00f0ff;--neon2:#ff2bd6;--err:#ff4d6d;
-  --glow:0 0 6px rgba(0,240,255,.9),0 0 18px rgba(0,240,255,.55),0 0 40px rgba(0,240,255,.3);
-  --mono:"JetBrains Mono",ui-monospace,monospace;--r:16px
+  --bg:#000;--card:#0a0a0a;--hover:#111;--b1:#1f1f1f;--b2:#2e2e2e;
+  --w:#ededed;--g1:#a1a1a1;--g2:#666;--g3:#3d3d3d;
+  --sans:"Geist","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --mono:"Geist Mono",ui-monospace,monospace
 }
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--w);font:15px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;
-  background:
-    radial-gradient(600px 300px at 50% -80px,rgba(0,240,255,.16),transparent 70%),
-    repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px)}
-.wrap{position:relative;max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,14px) 48px}
+  background-image:radial-gradient(#ffffff14 1px,transparent 1px);background-size:22px 22px;
+  mask-image:linear-gradient(#000,transparent 55%)}
 
-/* header: neon sign */
-header{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;margin-bottom:clamp(24px,4vw,40px)}
-.mark{width:96px;height:96px;overflow:visible}
-.mark .o{stroke:var(--neon2);filter:drop-shadow(0 0 3px var(--neon2)) drop-shadow(0 0 8px rgba(255,43,214,.6));transform-origin:50px 50px;animation:spin 30s linear infinite}
-.mark .p{stroke:var(--neon);filter:drop-shadow(0 0 3px var(--neon)) drop-shadow(0 0 10px rgba(0,240,255,.7))}
-.mark .m{fill:var(--neon2);filter:drop-shadow(0 0 4px var(--neon2)) drop-shadow(0 0 12px rgba(255,43,214,.8))}
-.mark text{fill:#fff;filter:drop-shadow(0 0 4px rgba(255,255,255,.8))}
-h1{margin:0;font-weight:700;font-size:clamp(30px,5.5vw,54px);line-height:1.1;color:#fff;
-  text-shadow:0 0 4px #fff,0 0 12px rgba(0,240,255,.9),0 0 28px rgba(0,240,255,.6),0 0 60px rgba(0,240,255,.35);
-  animation:flick 3.5s 1 both}
-.by{font:600 13px var(--mono);letter-spacing:.3em;color:var(--soft);direction:ltr}
-.by b{color:var(--neon2);text-shadow:0 0 8px rgba(255,43,214,.8);font-weight:600}
-@keyframes flick{0%,4%{opacity:.2}5%{opacity:1}7%{opacity:.4}9%,100%{opacity:1}}
-@keyframes spin{to{transform:rotate(360deg)}}
+/* top bar */
+nav{position:relative;display:flex;align-items:center;gap:12px;max-width:1120px;margin:0 auto;padding:18px max(4vw,16px);border-bottom:1px solid var(--b1)}
+.logo{width:30px;height:30px;flex:none}
+nav .name{font-weight:600;font-size:15px}
+nav .sp{flex:1}
+nav .tag{font:500 12px var(--mono);color:var(--g1);border:1px solid var(--b2);border-radius:999px;padding:3px 10px;direction:ltr}
+
+.wrap{position:relative;max-width:1120px;margin:0 auto;padding:0 max(4vw,16px) 56px}
+
+/* hero */
+.hero{text-align:center;padding:clamp(44px,8vw,88px) 0 clamp(30px,5vw,48px)}
+.hero .chip{display:inline-flex;align-items:center;gap:8px;font:500 12px var(--mono);color:var(--g1);border:1px solid var(--b2);border-radius:999px;padding:5px 12px;margin-bottom:22px;direction:ltr}
+.hero .chip i{width:6px;height:6px;border-radius:50%;background:var(--w)}
+h1{margin:0;font-weight:700;font-size:clamp(34px,6.4vw,64px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance;padding-bottom:.12em;
+  background:linear-gradient(180deg,#fff 30%,#8a8a8a);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* layout */
-.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
-.card{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;transition:border-color .2s,box-shadow .2s}
-.card.ed-card:focus-within{border-color:var(--neon);box-shadow:0 0 0 1px var(--neon),0 0 30px -6px rgba(0,240,255,.6)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--b1);border-radius:12px;overflow:hidden;transition:border-color .2s}
+.ed-card:focus-within{border-color:var(--b2)}
 
-.chrome{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
-.chrome .sp{flex:1}
-.dots{display:flex;gap:7px;direction:ltr}.dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid #444}
-.dots i:last-child{border-color:var(--neon);box-shadow:0 0 8px var(--neon)}
-.ib{font:inherit;font-size:14px;color:var(--soft);background:none;border:1px solid transparent;border-radius:10px;min-height:40px;padding:0 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s}
-.ib:hover{color:#fff;border-color:var(--line2)}
+.bar{display:flex;align-items:center;gap:4px;padding:8px 8px 8px 14px;border-bottom:1px solid var(--b1);direction:ltr}
+.file{font:13px var(--mono);color:var(--g1);display:flex;align-items:center;gap:8px}
+.file svg{flex:none}
+.bar .sp{flex:1}
+.ib{font:500 13px var(--sans);color:var(--g1);background:none;border:0;border-radius:6px;min-height:36px;padding:0 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s;direction:rtl}
+.ib:hover{color:var(--w);background:var(--hover)}
 .ib input{display:none}
 
-.ed{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);height:clamp(320px,56vh,600px);direction:ltr;background:#000}
-.gut{padding:18px 10px 18px 14px;text-align:right;color:#3a3a3a;font:14px/1.65 var(--mono);user-select:none;overflow:hidden;border-right:1px solid var(--line);min-width:50px}
-.gut div.on{color:var(--neon);text-shadow:0 0 8px var(--neon)}
+.ed{display:grid;grid-template-columns:auto minmax(0,1fr);height:clamp(300px,46vh,520px);direction:ltr;background:#000}
+.gut{padding:16px 12px 16px 16px;text-align:right;color:var(--g3);font:13.5px/1.7 var(--mono);user-select:none;overflow:hidden;min-width:48px}
+.gut div.on{color:var(--w)}
 .code{position:relative;overflow:hidden}
-.code pre,.code textarea{margin:0;position:absolute;inset:0;padding:18px 18px 40px;font:14px/1.65 var(--mono);white-space:pre;tab-size:4;overflow:auto;border:0;text-align:left}
-.code pre{pointer-events:none;color:#e6e6e6;overflow:hidden}
-.code textarea{resize:none;background:transparent;color:transparent;-webkit-text-fill-color:transparent;caret-color:var(--neon);outline:0}
-.code textarea::placeholder{color:var(--dim);-webkit-text-fill-color:var(--dim);font-family:"Readex Pro",sans-serif}
-.code textarea::selection{background:rgba(0,240,255,.25)}
-.k{color:var(--neon);text-shadow:0 0 6px rgba(0,240,255,.5)}.s{color:#fff}.n{color:var(--neon2)}.c{color:#5a5a5a;font-style:italic}.f{color:#9ff8ff}
+.code pre,.code textarea{margin:0;position:absolute;inset:0;padding:16px 16px 40px 4px;font:13.5px/1.7 var(--mono);white-space:pre;tab-size:4;overflow:auto;border:0;text-align:left}
+.code pre{pointer-events:none;color:var(--g1);overflow:hidden}
+.code textarea{resize:none;background:transparent;color:transparent;-webkit-text-fill-color:transparent;caret-color:#fff;outline:0}
+.code textarea::placeholder{color:var(--g3);-webkit-text-fill-color:var(--g3);font-family:var(--sans)}
+.code textarea::selection{background:#ffffff2e}
+.k{color:#fff;font-weight:500}.s{color:#8f8f8f}.n{color:#fff}.c{color:#4a4a4a;font-style:italic}.f{color:#d4d4d4}
 
-.bottom{padding:14px;border-top:1px solid var(--line)}
-.go{width:100%;font:700 18px "Readex Pro",sans-serif;color:var(--neon);min-height:56px;border-radius:12px;cursor:pointer;
-  background:transparent;border:2px solid var(--neon);box-shadow:var(--glow),inset 0 0 14px rgba(0,240,255,.25);text-shadow:0 0 8px rgba(0,240,255,.8);
-  display:flex;align-items:center;justify-content:center;gap:10px;transition:background .2s,color .2s,transform .1s}
-.go:hover:not(:disabled){background:var(--neon);color:#000;text-shadow:none}
-.go:active:not(:disabled){transform:scale(.99)}
-.go:disabled{cursor:progress;opacity:.75}
-.spin{width:18px;height:18px;border:2.5px solid currentColor;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite;display:none}
-.go.busy .spin{display:block}
+.foot{display:flex;justify-content:flex-start;padding:12px;border-top:1px solid var(--b1)}
+.go{font:600 15px var(--sans);color:#000;background:#fff;border:0;border-radius:8px;min-height:44px;padding:0 22px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:background .15s,transform .1s}
+.go:hover:not(:disabled){background:#d9d9d9}
+.go:active:not(:disabled){transform:scale(.98)}
+.go:disabled{background:#a1a1a1;cursor:progress}
+.go kbd{font:500 11px var(--mono);color:#555;border:1px solid #ccc;border-radius:4px;padding:1px 5px;direction:ltr}
+.spin{width:16px;height:16px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite;display:none}
+.go.busy .spin{display:block}.go.busy kbd{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
 
 /* result */
-.pad{padding:20px}
-h2{margin:0 0 14px;font-size:17px;font-weight:600;color:#fff}
-.term{min-height:130px;border:1px dashed var(--line2);border-radius:12px;padding:16px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--soft);transition:.2s}
-.term.done{border-style:solid;border-color:var(--neon2);box-shadow:0 0 24px -8px rgba(255,43,214,.7);justify-content:flex-start;text-align:left}
-.term.bad{border-color:var(--err);color:var(--err)}
-.term code{font:13.5px/1.6 var(--mono);color:#fff;direction:ltr;overflow-wrap:anywhere}
-.term code .q{color:var(--neon2)}
-.term .loading{color:var(--neon);text-shadow:0 0 8px rgba(0,240,255,.7);animation:pulse 1.2s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.4}}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.btn{font:500 15px "Readex Pro",sans-serif;color:#fff;background:#000;border:1px solid var(--line2);border-radius:12px;min-height:46px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:.15s}
-.btn:hover{border-color:#fff;box-shadow:0 0 14px -2px rgba(255,255,255,.5)}
-.btn.main{grid-column:1/-1;background:#fff;color:#000;border-color:#fff;font-weight:700}
-.btn.main:hover{box-shadow:0 0 0 2px var(--neon2),0 0 24px rgba(255,43,214,.6)}
-.btn[aria-disabled=true]{opacity:.3;pointer-events:none}
+.res{padding:18px}
+h2{margin:0 0 4px;font-size:15px;font-weight:600}
+.sub{margin:0 0 14px;color:var(--g2);font-size:13px}
+.out{min-height:118px;border:1px dashed var(--b2);border-radius:8px;padding:14px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--g2);font-size:14px}
+.out.done{border:1px solid var(--b2);background:#000;justify-content:flex-start;text-align:left}
+.out.bad{border-style:solid;color:#fff}
+.out code{font:13px/1.65 var(--mono);color:var(--w);direction:ltr;overflow-wrap:anywhere}
+.out code .q{color:#8f8f8f}
+.shim{background:linear-gradient(90deg,#555 0%,#fff 50%,#555 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 1.4s linear infinite;font-weight:500}
+@keyframes sh{to{background-position:-200% 0}}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.btn{font:500 14px var(--sans);color:var(--w);background:transparent;border:1px solid var(--b2);border-radius:8px;min-height:42px;padding:0 12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:.15s}
+.btn:hover{background:var(--hover);border-color:#444}
+.btn.main{grid-column:1/-1;background:#fff;color:#000;border-color:#fff;font-weight:600}
+.btn.main:hover{background:#d9d9d9}
+.btn[aria-disabled=true]{opacity:.35;pointer-events:none}
+.btn.ltr{font-family:var(--mono);font-size:13px}
 
-button:focus-visible,.btn:focus-visible,.ib:focus-within{outline:2px solid var(--neon);outline-offset:2px}
+button:focus-visible,.btn:focus-visible,.ib:focus-within{outline:2px solid #fff;outline-offset:2px}
 
-.toast{position:fixed;inset-inline:0;bottom:26px;margin:auto;width:max-content;max-width:90vw;padding:12px 22px;border-radius:999px;background:#000;border:1px solid var(--neon);
-  box-shadow:0 0 20px rgba(0,240,255,.5);color:#fff;font-weight:500;opacity:0;transform:translateY(14px);transition:.2s;pointer-events:none;z-index:9}
+.toast{position:fixed;inset-inline:0;bottom:24px;margin:auto;width:max-content;max-width:90vw;display:flex;align-items:center;gap:10px;
+  padding:11px 16px;border-radius:10px;background:#fff;color:#000;font-weight:500;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.6);
+  opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1;transform:none}
-.toast.bad{border-color:var(--err);box-shadow:0 0 20px rgba(255,77,109,.5)}
+.toast i{width:16px;height:16px;flex:none;border-radius:50%;background:#000;display:grid;place-items:center;color:#fff;font:700 11px var(--sans);font-style:normal}
 
-@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--b1);display:flex;justify-content:space-between;color:var(--g2);font-size:13px}
+footer span:last-child{font-family:var(--mono);direction:ltr}
+
+.fade{animation:up .5s cubic-bezier(.2,.7,.2,1) both}.fade.d2{animation-delay:.07s}.fade.d3{animation-delay:.14s}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
-  .chrome{gap:2px;padding:8px}
-  .chrome .ib{padding:0 8px}
-  .mark{width:80px;height:80px}
-  .ed{height:clamp(280px,50vh,460px)}
+  .bar .file{display:none}
+  .ed{height:clamp(280px,48vh,440px)}
+  .go{width:100%}
+  .go kbd{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<nav>
+  <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="46" fill="none" stroke="#666" stroke-width="3" stroke-dasharray="7 6"/>
+    <circle cx="45" cy="55" r="34" fill="#fff"/>
+    <circle cx="85" cy="15" r="10" fill="#fff"/>
+    <text x="45" y="64" text-anchor="middle" font-family="Geist,Arial,sans-serif" font-weight="700" font-size="24" fill="#000">Lua</text>
+  </svg>
+  <span class="name" dir="ltr">Lua Uploader</span>
+  <span class="sp"></span>
+  <span class="tag">by D3F</span>
+</nav>
+
 <div class="wrap">
-  <header>
-    <svg class="mark" viewBox="0 0 100 100" role="img" aria-label="Lua">
-      <circle class="o" cx="50" cy="50" r="46" fill="none" stroke-width="1.6" stroke-dasharray="5 6" stroke-linecap="round"/>
-      <circle class="p" cx="45" cy="55" r="31" fill="none" stroke-width="3"/>
-      <text x="45" y="63.5" text-anchor="middle" font-family="Readex Pro,Arial,sans-serif" font-weight="600" font-size="22">Lua</text>
-      <circle class="m" cx="82.5" cy="17.5" r="7.5"/>
-    </svg>
+  <section class="hero fade">
+    <div class="chip"><i></i>pastefy · loadstring</div>
     <h1>ارفع سكربتك بسهولة !!</h1>
-    <div class="by">BY <b>D3F</b></div>
-  </header>
+  </section>
 
   <div class="grid">
-    <section class="card ed-card" aria-label="محرر السكربت">
-      <div class="chrome">
-        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <section class="card ed-card fade d2" aria-label="محرر السكربت">
+      <div class="bar">
+        <span class="file">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+          <span>script.lua</span>
+        </span>
         <span class="sp"></span>
         <label class="ib">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
           فتح ملف<input type="file" id="file" accept=".lua,.luau,.txt,text/plain">
         </label>
         <button class="ib" id="paste" type="button">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></svg>
           لصق
         </button>
         <button class="ib" id="clear" type="button">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>
           مسح
         </button>
       </div>
@@ -148,32 +165,35 @@ button:focus-visible,.btn:focus-visible,.ib:focus-within{outline:2px solid var(-
         </div>
       </div>
 
-      <div class="bottom">
-        <button class="go" id="go" type="button"><span class="spin" aria-hidden="true"></span><span id="goTxt">رفع السكربت</span></button>
+      <div class="foot">
+        <button class="go" id="go" type="button"><span class="spin" aria-hidden="true"></span><span id="goTxt">رفع السكربت</span><kbd>Ctrl ↵</kbd></button>
       </div>
     </section>
 
-    <section class="card pad" aria-labelledby="rh">
+    <section class="card res fade d3" aria-labelledby="rh">
       <h2 id="rh">النتيجة</h2>
-      <div class="term" id="term" aria-live="polite">بانتظار السكربت</div>
+      <p class="sub">أمر التحميل يطلع هنا بعد الرفع</p>
+      <div class="out" id="out" aria-live="polite">بانتظار السكربت</div>
       <div class="acts">
         <button class="btn main" id="copy" type="button" aria-disabled="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
           نسخ أمر التحميل</button>
-        <a class="btn" id="rawA" target="_blank" rel="noopener" aria-disabled="true">raw</a>
-        <a class="btn" id="pageA" target="_blank" rel="noopener" aria-disabled="true">صفحة السكربت</a>
+        <a class="btn ltr" id="rawA" target="_blank" rel="noopener" aria-disabled="true">raw ↗</a>
+        <a class="btn" id="pageA" target="_blank" rel="noopener" aria-disabled="true">صفحة السكربت ↗</a>
       </div>
     </section>
   </div>
+
+  <footer><span>ارفع سكربتك بسهولة</span><span>by D3F</span></footer>
 </div>
 
-<div class="toast" id="toast" role="status"></div>
+<div class="toast" id="toast" role="status"><i id="ti">✓</i><span id="tmsg"></span></div>
 
 <script>
 {
 const API = "https://pastefy.app/api/v2/paste";
 const $ = id => document.getElementById(id);
-const src = $("src"), hl = $("hl"), gut = $("gut"), go = $("go"), term = $("term");
+const src = $("src"), hl = $("hl"), gut = $("gut"), go = $("go"), out = $("out");
 const DRAFT = "pastefy-draft";
 let busy = false, tTimer, lastCmd = "", curLine = 0;
 
@@ -184,23 +204,24 @@ const store = {
 const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 function toast(msg, bad){
-  const t = $("toast"); t.textContent = msg; t.classList.toggle("bad", !!bad); t.classList.add("on");
+  $("tmsg").textContent = msg; $("ti").textContent = bad ? "!" : "✓";
+  const t = $("toast"); t.classList.add("on");
   clearTimeout(tTimer); tTimer = setTimeout(() => t.classList.remove("on"), 2200);
 }
 
 /* Lua highlighting */
 const RX = /(--\[(=*)\[[\s\S]*?(?:\]\2\]|$)|--[^\n]*)|("(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?|\[(=*)\[[\s\S]*?(?:\]\4\]|$))|\b(and|break|do|else|elseif|end|false|for|function|goto|if|in|local|nil|not|or|repeat|return|then|true|until|while|continue)\b|\b(0x[\da-fA-F]+|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)\b|\b(game|workspace|script|wait|task|print|warn|loadstring|require|Instance|Vector3|CFrame|Color3|UDim2|Enum|pairs|ipairs|pcall|spawn|tostring|tonumber|typeof|math|string|table|HttpGet)\b/g;
 function highlight(code){
-  let out = "", last = 0, m;
+  let s = "", last = 0, m;
   RX.lastIndex = 0;
   while ((m = RX.exec(code))){
     if (m[0] === ""){ RX.lastIndex++; continue; }
-    out += esc(code.slice(last, m.index));
+    s += esc(code.slice(last, m.index));
     const cls = m[1] ? "c" : m[3] ? "s" : m[5] ? "k" : m[6] ? "n" : "f";
-    out += `<span class="${cls}">${esc(m[0])}</span>`;
+    s += `<span class="${cls}">${esc(m[0])}</span>`;
     last = m.index + m[0].length;
   }
-  return out + esc(code.slice(last)) + "\n";
+  return s + esc(code.slice(last)) + "\n";
 }
 
 function render(){
@@ -229,11 +250,11 @@ function setLinks(on, id){
   if (on){ $("rawA").href = `https://pastefy.app/${id}/raw`; $("pageA").href = `https://pastefy.app/${id}`; }
   else { $("rawA").removeAttribute("href"); $("pageA").removeAttribute("href"); }
 }
-function setTerm(cls, html){ term.className = "term" + (cls ? " " + cls : ""); term.innerHTML = html; }
+function setOut(cls, html){ out.className = "out" + (cls ? " " + cls : ""); out.innerHTML = html; }
 
 function showResult(id){
   lastCmd = `loadstring(game:HttpGet("https://pastefy.app/${id}/raw"))()`;
-  setTerm("done", `<code>loadstring(game:HttpGet(<span class="q">"https://pastefy.app/${esc(id)}/raw"</span>))()</code>`);
+  setOut("done", `<code>loadstring(game:HttpGet(<span class="q">"https://pastefy.app/${esc(id)}/raw"</span>))()</code>`);
   setLinks(true, id);
 }
 
@@ -244,7 +265,7 @@ async function upload(){
 
   busy = true; go.disabled = true; go.classList.add("busy"); $("goTxt").textContent = "جاري الرفع...";
   setLinks(false);
-  setTerm("", `<span class="loading">جاري الرفع...</span>`);
+  setOut("", `<span class="shim">جاري الرفع...</span>`);
 
   try{
     const r = await fetch(API, {
@@ -261,7 +282,7 @@ async function upload(){
     toast("تم الرفع بنجاح");
   }catch(e){
     const net = e instanceof TypeError;
-    setTerm("bad", esc(net ? "تعذّر الاتصال بـ Pastefy" : "فشل الرفع: " + e.message));
+    setOut("bad", esc(net ? "تعذّر الاتصال بـ Pastefy" : "فشل الرفع: " + e.message));
     toast(net ? "تعذّر الاتصال" : "فشل الرفع", true);
   }finally{
     busy = false; go.disabled = false; go.classList.remove("busy"); $("goTxt").textContent = "رفع السكربت";
