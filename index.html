@@ -29,12 +29,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
 
 /* header */
 header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(18px,3vw,30px)}
-.mark{width:54px;height:54px;flex:none;filter:drop-shadow(0 6px 18px rgba(52,227,164,.35))}
+.mark{width:64px;height:64px;flex:none;border-radius:50%;background:#fff;filter:drop-shadow(0 6px 18px rgba(0,0,128,.45))}
 .ttl h1{margin:0;font-weight:700;font-size:clamp(24px,3.6vw,36px);line-height:1.1;letter-spacing:-.01em}
 .ttl h1 span{background:linear-gradient(90deg,var(--em),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.ttl p{margin:4px 0 0;color:var(--soft);font-size:15px}
-.pill{margin-inline-start:auto;display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--edge2);border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);font-size:14px;color:var(--soft);white-space:nowrap}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--em);box-shadow:0 0 0 4px rgba(52,227,164,.18)}
 
 /* grid */
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
@@ -100,18 +97,7 @@ h2 small{margin-inline-start:auto;font-size:13px;font-weight:400;color:var(--dim
 .btn.gold{grid-column:1/-1;color:#2a1f05;border:0;background:linear-gradient(135deg,#f5dc9a,#c9a24f);font-weight:600}
 .btn.gold:hover{filter:brightness(1.06)}
 .btn[aria-disabled=true]{opacity:.4;pointer-events:none}
-.warn{display:flex;gap:10px;margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(232,201,122,.07);border:1px solid rgba(232,201,122,.2);color:#d9c38d;font-size:13.5px;line-height:1.55}
-.warn svg{flex:none;margin-top:2px}
 
-.hist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.hist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--edge);background:rgba(0,0,0,.2);transition:.15s}
-.hist li:hover{border-color:var(--edge2)}
-.hist .nm{font:500 14px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:right}
-.hist time{grid-column:1;font-size:12px;color:var(--dim)}
-.hist .row{grid-row:1/3;grid-column:2;display:flex;gap:6px}
-.hist .row button{font:inherit;font-size:13px;min-height:36px;padding:0 10px;border-radius:9px;border:1px solid var(--edge2);background:none;color:var(--soft);cursor:pointer}
-.hist .row button:hover{color:var(--ink);border-color:var(--em)}
-.none{color:var(--dim);font-size:14px;margin:0;text-align:center;padding:14px 0}
 
 button:focus-visible,.btn:focus-visible,.ib:focus-within,a:focus-visible,.tab:focus-within{outline:2px solid var(--em);outline-offset:2px}
 
@@ -124,12 +110,11 @@ button:focus-visible,.btn:focus-visible,.ib:focus-within,a:focus-visible,.tab:fo
 
 footer{margin-top:28px;text-align:center;color:var(--dim);font-size:13px}
 
-.card{animation:in .5s cubic-bezier(.2,.7,.2,1) both}.side .card:nth-child(1){animation-delay:.08s}.side .card:nth-child(2){animation-delay:.16s}
+.card{animation:in .5s cubic-bezier(.2,.7,.2,1) both}.side .card:nth-child(1){animation-delay:.08s}
 @keyframes in{from{opacity:0;transform:translateY(14px)}}
 
 @media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
-  .pill{margin-inline-start:0}
   .tab input{width:110px}
   .ed{height:clamp(300px,52vh,480px)}
   .go{width:100%}
@@ -141,19 +126,10 @@ footer{margin-top:28px;text-align:center;color:var(--dim);font-size:13px}
 <body>
 <div class="wrap">
   <header>
-    <svg class="mark" viewBox="0 0 54 54" aria-hidden="true">
-      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5af2bb"/><stop offset="1" stop-color="#0fb57d"/></linearGradient>
-      <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5dc9a"/><stop offset="1" stop-color="#c9a24f"/></linearGradient></defs>
-      <rect x="1" y="1" width="52" height="52" rx="16" fill="#0b211a" stroke="url(#g)" stroke-opacity=".5"/>
-      <circle cx="24" cy="30" r="13" fill="url(#g)"/>
-      <circle cx="29" cy="25" r="5" fill="#0b211a"/>
-      <circle cx="40" cy="14" r="5.5" fill="url(#g2)"/>
-    </svg>
+    <img class="mark" src="lua.png" alt="Lua" width="64" height="64">
     <div class="ttl">
-      <h1>Lua <span>Pastefy</span> Uploader</h1>
-      <p>ارفع سكربتك وخذ أمر التحميل في ثانية</p>
+      <h1>ارفع سكربتك بسهولة !! <span dir="ltr">by D3F</span></h1>
     </div>
-    <div class="pill"><span class="dot"></span>pastefy.app · غير مُدرج</div>
   </header>
 
   <div class="grid">
@@ -161,7 +137,7 @@ footer{margin-top:28px;text-align:center;color:var(--dim);font-size:13px}
       <div class="chrome">
         <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
         <label class="tab" title="اسم السكربت (اختياري)">
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="9" r="5.5" fill="#34e3a4"/><circle cx="12.5" cy="3.5" r="2.5" fill="#e8c97a"/></svg>
+          <img src="lua.png" alt="" width="18" height="18" style="border-radius:50%;background:#fff;flex:none">
           <input id="title" placeholder="Lua Script" maxlength="80" aria-label="اسم السكربت" autocomplete="off"><span style="color:var(--dim);font:14px var(--mono)" dir="ltr">.lua</span>
         </label>
         <span class="sp"></span>
@@ -208,21 +184,9 @@ footer{margin-top:28px;text-align:center;color:var(--dim);font-size:13px}
           <a class="btn" id="rawA" target="_blank" rel="noopener" aria-disabled="true">الرابط الخام</a>
           <a class="btn" id="pageA" target="_blank" rel="noopener" aria-disabled="true">صفحة اللصقة</a>
         </div>
-        <div class="warn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
-          <span>«غير مُدرج» ما يظهر في البحث، لكنه مو خاص: أي أحد معه الرابط يقدر يقرأ السكربت.</span>
-        </div>
-      </section>
-
-      <section class="card pad" aria-labelledby="hh">
-        <h2 id="hh">آخر الرفعات <small><button class="ib" id="hclear" type="button" style="min-height:30px;padding:0 8px">مسح</button></small></h2>
-        <ul class="hist" id="hist"></ul>
-        <p class="none" id="hnone">لا توجد رفعات بعد</p>
       </section>
     </aside>
   </div>
-
-  <footer>آخر 10 رفعات تنحفظ على جهازك فقط</footer>
 </div>
 
 <div class="toast" id="toast" role="status"><i></i><span id="tmsg"></span></div>
@@ -232,7 +196,7 @@ footer{margin-top:28px;text-align:center;color:var(--dim);font-size:13px}
 const API = "https://pastefy.app/api/v2/paste";
 const $ = id => document.getElementById(id);
 const src = $("src"), hl = $("hl"), gut = $("gut"), go = $("go"), term = $("term");
-const KEY = "pastefy-history", DRAFT = "pastefy-draft";
+const DRAFT = "pastefy-draft";
 let busy = false, tTimer, lastCmd = "";
 
 const store = {
@@ -334,10 +298,6 @@ async function upload(){
     if (!id || !/^[A-Za-z0-9_-]+$/.test(String(id))) throw new Error("الرد ما فيه معرّف اللصقة");
 
     showResult(String(id), title);
-    const h = store.get(KEY, []).filter(x => x.id !== String(id));
-    h.unshift({ id: String(id), title, at: Date.now() });
-    store.set(KEY, h.slice(0, 10));
-    renderHist();
     toast("تم الرفع بنجاح");
   }catch(e){
     $("rstate").textContent = "فشل";
@@ -362,24 +322,6 @@ async function copyText(text){
   }
 }
 
-function renderHist(){
-  const h = store.get(KEY, []), ul = $("hist");
-  ul.textContent = "";
-  $("hnone").hidden = h.length > 0;
-  $("hclear").hidden = !h.length;
-  for (const it of h){
-    const li = document.createElement("li");
-    const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = it.title;
-    const tm = document.createElement("time"); tm.dateTime = new Date(it.at).toISOString();
-    tm.textContent = new Date(it.at).toLocaleString("ar", { dateStyle: "short", timeStyle: "short" });
-    const row = document.createElement("div"); row.className = "row";
-    const v = document.createElement("button"); v.type = "button"; v.textContent = "عرض";
-    v.onclick = () => showResult(it.id, it.title);
-    const c = document.createElement("button"); c.type = "button"; c.textContent = "نسخ";
-    c.onclick = () => copyText(loaderFor(it.id));
-    row.append(v, c); li.append(nm, row, tm); ul.append(li);
-  }
-}
 
 go.addEventListener("click", upload);
 $("copy").addEventListener("click", () => copyText(lastCmd));
@@ -395,7 +337,6 @@ $("paste").addEventListener("click", async () => {
   try{ const t = await navigator.clipboard.readText(); if (t){ src.value = t; render(); caret(); toast("تم اللصق"); } }
   catch{ src.focus(); toast("اضغط مطوّلاً داخل المحرر والصق", true); }
 });
-$("hclear").addEventListener("click", () => { store.set(KEY, []); renderHist(); toast("تم مسح السجل"); });
 $("file").addEventListener("change", async e => {
   const f = e.target.files[0]; if (!f) return;
   if (f.size > 1_000_000){ toast("الملف أكبر من 1MB", true); return; }
@@ -405,7 +346,7 @@ $("file").addEventListener("change", async e => {
 });
 
 src.value = store.get(DRAFT, "");
-render(); caret(); renderHist();
+render(); caret();
 }
 </script>
 </body>
