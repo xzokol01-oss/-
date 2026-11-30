@@ -24,7 +24,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
 
 /* top bar */
 nav{position:relative;display:flex;align-items:center;gap:12px;max-width:1120px;margin:0 auto;padding:18px max(4vw,16px);border-bottom:1px solid var(--b1)}
-.logo{width:30px;height:30px;flex:none}
+.logo{width:40px;height:40px;flex:none}
 nav .name{font-weight:600;font-size:15px}
 nav .sp{flex:1}
 nav .tag{font:500 12px var(--mono);color:var(--g1);border:1px solid var(--b2);border-radius:999px;padding:3px 10px;direction:ltr}
@@ -118,20 +118,18 @@ footer span:last-child{font-family:var(--mono);direction:ltr}
 </head>
 <body>
 <nav>
-  <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
-    <circle cx="50" cy="50" r="46" fill="none" stroke="#666" stroke-width="3" stroke-dasharray="7 6"/>
-    <circle cx="45" cy="55" r="34" fill="#fff"/>
-    <circle cx="85" cy="15" r="10" fill="#fff"/>
-    <text x="45" y="64" text-anchor="middle" font-family="Geist,Arial,sans-serif" font-weight="700" font-size="24" fill="#000">Lua</text>
+  <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="Lua">
+    <circle cx="50" cy="50" r="44" fill="none" stroke="#666" stroke-width="2.5" stroke-dasharray="6 6"/>
+    <circle cx="50" cy="50" r="31" fill="#fff"/>
+    <circle cx="81.1" cy="18.9" r="8" fill="#fff"/>
+    <text x="50" y="58" text-anchor="middle" font-family="Geist,Arial,sans-serif" font-weight="700" font-size="22" fill="#000">Lua</text>
   </svg>
-  <span class="name" dir="ltr">Lua Uploader</span>
   <span class="sp"></span>
   <span class="tag">by D3F</span>
 </nav>
 
 <div class="wrap">
   <section class="hero fade">
-    <div class="chip"><i></i>pastefy · loadstring</div>
     <h1>ارفع سكربتك بسهولة !!</h1>
   </section>
 
