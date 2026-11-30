@@ -16,12 +16,12 @@
   --mono:"JetBrains Mono",ui-monospace,monospace;--r:18px
 }
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{min-height:100%}
 body{margin:0;color:var(--ink);font:16px/1.6 "Readex Pro",system-ui,sans-serif;overflow-x:clip;
   background:
     radial-gradient(900px 500px at 85% -10%,rgba(52,227,164,.18),transparent 60%),
     radial-gradient(700px 500px at -10% 110%,rgba(232,201,122,.10),transparent 60%),
-    var(--bg)}
+    var(--bg);background-attachment:fixed}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
   background-image:linear-gradient(var(--edge) 1px,transparent 1px),linear-gradient(90deg,var(--edge) 1px,transparent 1px);
   background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%)}
@@ -29,9 +29,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
 
 /* header */
 header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(18px,3vw,30px)}
-.mark{width:64px;height:64px;flex:none;border-radius:50%;background:#fff;filter:drop-shadow(0 6px 18px rgba(0,0,128,.45))}
+.mark{width:66px;height:66px;flex:none;filter:drop-shadow(0 8px 20px rgba(52,227,164,.35))}
 .ttl h1{margin:0;font-weight:700;font-size:clamp(24px,3.6vw,36px);line-height:1.1;letter-spacing:-.01em}
-.ttl h1 span{background:linear-gradient(90deg,var(--em),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ttl{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.by{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;border:1px solid rgba(232,201,122,.35);background:rgba(232,201,122,.08);color:var(--soft);font:500 13px var(--mono);letter-spacing:.04em}
+.by b{color:var(--gold);font-weight:600}
 
 /* grid */
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
@@ -43,10 +45,6 @@ header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:cla
 /* editor chrome */
 .chrome{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--edge)}
 .lights{display:flex;gap:7px;direction:ltr}.lights i{width:11px;height:11px;border-radius:50%;background:#ff6b6b}.lights i:nth-child(2){background:#ffd166}.lights i:nth-child(3){background:var(--em)}
-.tab{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:10px;background:rgba(0,0,0,.25);border:1px solid var(--edge)}
-.tab svg{flex:none}
-.tab input{font:500 15px var(--mono);color:var(--ink);background:none;border:0;outline:0;width:150px;direction:ltr;text-align:left}
-.tab input::placeholder{color:var(--dim)}
 .sp{flex:1}
 .ib{font:inherit;font-size:14px;color:var(--soft);background:none;border:1px solid transparent;border-radius:10px;min-height:40px;padding:0 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s}
 .ib:hover{color:var(--ink);background:rgba(255,255,255,.05);border-color:var(--edge)}
@@ -59,7 +57,7 @@ header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:cla
 .code pre,.code textarea{margin:0;position:absolute;inset:0;padding:18px 18px 40px;font:14px/1.65 var(--mono);white-space:pre;tab-size:4;overflow:auto;border:0;text-align:left}
 .code pre{pointer-events:none;color:var(--ink);overflow:hidden}
 .code textarea{resize:none;background:transparent;color:transparent;caret-color:var(--em);outline:0;-webkit-text-fill-color:transparent}
-.code textarea::placeholder{color:var(--dim);-webkit-text-fill-color:var(--dim)}
+.code textarea::placeholder{font-family:"Readex Pro",sans-serif;color:var(--dim);-webkit-text-fill-color:var(--dim)}
 .code textarea::selection{background:rgba(52,227,164,.25)}
 .k{color:var(--kw)}.s{color:var(--str)}.n{color:var(--num)}.c{color:var(--com);font-style:italic}.f{color:var(--fn)}
 
@@ -86,6 +84,8 @@ h2 small{margin-inline-start:auto;font-size:13px;font-weight:400;color:var(--dim
 .term{background:rgba(0,0,0,.4);border:1px solid var(--edge);border-radius:14px;padding:16px;font:13.5px/1.6 var(--mono);direction:ltr;text-align:left;min-height:120px;overflow-wrap:anywhere}
 .term .p{color:var(--em)}
 .term .m{color:var(--soft)}
+.term .m,.term .e{font-family:"Readex Pro",sans-serif}
+.term>div{unicode-bidi:plaintext}
 .term .e{color:var(--err)}
 .term .out{color:var(--ink);display:block;margin-top:6px}
 .term .out .q{color:var(--str)}
@@ -99,7 +99,7 @@ h2 small{margin-inline-start:auto;font-size:13px;font-weight:400;color:var(--dim
 .btn[aria-disabled=true]{opacity:.4;pointer-events:none}
 
 
-button:focus-visible,.btn:focus-visible,.ib:focus-within,a:focus-visible,.tab:focus-within{outline:2px solid var(--em);outline-offset:2px}
+button:focus-visible,.btn:focus-visible,.ib:focus-within,a:focus-visible{outline:2px solid var(--em);outline-offset:2px}
 
 .toast{position:fixed;inset-inline:0;bottom:26px;margin:auto;width:max-content;max-width:90vw;display:flex;align-items:center;gap:10px;
   padding:12px 20px;border-radius:999px;background:rgba(10,30,22,.92);border:1px solid var(--edge2);backdrop-filter:blur(10px);
@@ -115,7 +115,9 @@ footer{margin-top:28px;text-align:center;color:var(--dim);font-size:13px}
 
 @media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
-  .tab input{width:110px}
+  .chrome{flex-wrap:nowrap;gap:4px;padding:10px}
+  .chrome .ib{padding:0 8px}
+  .mark{width:56px;height:56px}
   .ed{height:clamp(300px,52vh,480px)}
   .go{width:100%}
   .status .keys{display:none}
@@ -126,9 +128,18 @@ footer{margin-top:28px;text-align:center;color:var(--dim);font-size:13px}
 <body>
 <div class="wrap">
   <header>
-    <img class="mark" src="lua.png" alt="Lua" width="64" height="64">
+    <svg class="mark" viewBox="0 0 100 100" role="img" aria-label="Lua">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5af2bb"/><stop offset="1" stop-color="#0fb57d"/></linearGradient>
+      <linearGradient id="lm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5dc9a"/><stop offset="1" stop-color="#c9a24f"/></linearGradient></defs>
+      <circle cx="50" cy="50" r="47" fill="none" stroke="#34e3a4" stroke-opacity=".45" stroke-width="2" stroke-dasharray="7 6"/>
+      <circle cx="45" cy="54" r="36" fill="url(#lg)"/>
+      <circle cx="65" cy="33" r="10.5" fill="#06110d"/>
+      <circle cx="87" cy="13" r="10.5" fill="url(#lm)"/>
+      <text x="44" y="70" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="27" fill="#03261a">Lua</text>
+    </svg>
     <div class="ttl">
-      <h1>ارفع سكربتك بسهولة !! <span dir="ltr">by D3F</span></h1>
+      <h1>ارفع سكربتك بسهولة !!</h1>
+      <span class="by" dir="ltr">by <b>D3F</b></span>
     </div>
   </header>
 
@@ -136,10 +147,6 @@ footer{margin-top:28px;text-align:center;color:var(--dim);font-size:13px}
     <section class="card" aria-label="محرر السكربت">
       <div class="chrome">
         <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
-        <label class="tab" title="اسم السكربت (اختياري)">
-          <img src="lua.png" alt="" width="18" height="18" style="border-radius:50%;background:#fff;flex:none">
-          <input id="title" placeholder="Lua Script" maxlength="80" aria-label="اسم السكربت" autocomplete="off"><span style="color:var(--dim);font:14px var(--mono)" dir="ltr">.lua</span>
-        </label>
         <span class="sp"></span>
         <label class="ib" title="فتح ملف">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
@@ -159,7 +166,7 @@ footer{margin-top:28px;text-align:center;color:var(--dim);font-size:13px}
         <div class="gut" id="gut" aria-hidden="true"></div>
         <div class="code">
           <pre id="hl" aria-hidden="true"></pre>
-          <textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="السكربت" placeholder="-- ضع السكربت هنا..."></textarea>
+          <textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="السكربت" placeholder="ضع السكربت هنا..."></textarea>
         </div>
       </div>
 
@@ -181,8 +188,8 @@ footer{margin-top:28px;text-align:center;color:var(--dim);font-size:13px}
           <button class="btn gold" id="copy" type="button" aria-disabled="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
             نسخ أمر التحميل</button>
-          <a class="btn" id="rawA" target="_blank" rel="noopener" aria-disabled="true">الرابط الخام</a>
-          <a class="btn" id="pageA" target="_blank" rel="noopener" aria-disabled="true">صفحة اللصقة</a>
+          <a class="btn" id="rawA" target="_blank" rel="noopener" aria-disabled="true">raw</a>
+          <a class="btn" id="pageA" target="_blank" rel="noopener" aria-disabled="true">صفحة السكربت</a>
         </div>
       </section>
     </aside>
@@ -266,11 +273,10 @@ function setLinks(on, id){
 }
 const loaderFor = id => `loadstring(game:HttpGet("https://pastefy.app/${id}/raw"))()`;
 
-function showResult(id, title){
+function showResult(id){
   lastCmd = loaderFor(id);
   term.innerHTML =
-    `<div><span class="p">$</span> <span class="m">uploaded ${esc(title)} → ${esc(id)}</span></div>` +
-    `<code class="out">loadstring(game:HttpGet(<span class="q">"https://pastefy.app/${esc(id)}/raw"</span>))()</code>`;
+    `<code class="out" style="margin:0">loadstring(game:HttpGet(<span class="q">"https://pastefy.app/${esc(id)}/raw"</span>))()</code>`;
   setLinks(true, id);
   $("rstate").textContent = "تم ✓";
 }
@@ -282,7 +288,7 @@ async function upload(){
 
   busy = true; go.disabled = true; go.classList.add("busy"); $("goTxt").textContent = "جاري الرفع...";
   $("rstate").textContent = "يرفع..."; setLinks(false);
-  const title = $("title").value.trim() || "Lua Script";
+  const title = "Lua Script";
   termLines([["m", `POST pastefy.app · ${code.length} chars`], ["m", "جاري الرفع..."]]);
 
   try{
@@ -297,7 +303,7 @@ async function upload(){
     const id = data?.paste?.id;
     if (!id || !/^[A-Za-z0-9_-]+$/.test(String(id))) throw new Error("الرد ما فيه معرّف اللصقة");
 
-    showResult(String(id), title);
+    showResult(String(id));
     toast("تم الرفع بنجاح");
   }catch(e){
     $("rstate").textContent = "فشل";
@@ -341,7 +347,6 @@ $("file").addEventListener("change", async e => {
   const f = e.target.files[0]; if (!f) return;
   if (f.size > 1_000_000){ toast("الملف أكبر من 1MB", true); return; }
   src.value = await f.text();
-  if (!$("title").value) $("title").value = f.name.replace(/\.[^.]+$/, "");
   render(); caret(); e.target.value = ""; toast("تم فتح " + f.name);
 });
 
