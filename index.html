@@ -76,7 +76,6 @@ h1{margin:0;font-weight:700;font-size:clamp(34px,6.4vw,64px);line-height:1.05;le
 /* result */
 .res{padding:18px}
 h2{margin:0 0 4px;font-size:15px;font-weight:600}
-.sub{margin:0 0 14px;color:var(--g2);font-size:13px}
 .out{min-height:118px;border:1px dashed var(--b2);border-radius:8px;padding:14px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--g2);font-size:14px}
 .out.done{border:1px solid var(--b2);background:#000;justify-content:flex-start;text-align:left}
 .out.bad{border-style:solid;color:#fff}
@@ -100,8 +99,6 @@ button:focus-visible,.btn:focus-visible,.ib:focus-within{outline:2px solid #fff;
 .toast.on{opacity:1;transform:none}
 .toast i{width:16px;height:16px;flex:none;border-radius:50%;background:#000;display:grid;place-items:center;color:#fff;font:700 11px var(--sans);font-style:normal}
 
-footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--b1);display:flex;justify-content:space-between;color:var(--g2);font-size:13px}
-footer span:last-child{font-family:var(--mono);direction:ltr}
 
 .fade{animation:up .5s cubic-bezier(.2,.7,.2,1) both}.fade.d2{animation-delay:.07s}.fade.d3{animation-delay:.14s}
 @keyframes up{from{opacity:0;transform:translateY(10px)}}
@@ -169,8 +166,7 @@ footer span:last-child{font-family:var(--mono);direction:ltr}
     </section>
 
     <section class="card res fade d3" aria-labelledby="rh">
-      <h2 id="rh">النتيجة</h2>
-      <p class="sub">أمر التحميل يطلع هنا بعد الرفع</p>
+      <h2 id="rh" style="margin-bottom:14px">النتيجة</h2>
       <div class="out" id="out" aria-live="polite">بانتظار السكربت</div>
       <div class="acts">
         <button class="btn main" id="copy" type="button" aria-disabled="true">
@@ -181,8 +177,6 @@ footer span:last-child{font-family:var(--mono);direction:ltr}
       </div>
     </section>
   </div>
-
-  <footer><span>ارفع سكربتك بسهولة</span><span>by D3F</span></footer>
 </div>
 
 <div class="toast" id="toast" role="status"><i id="ti">✓</i><span id="tmsg"></span></div>
